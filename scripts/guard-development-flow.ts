@@ -31,12 +31,14 @@ const requiredRootPaths = [
   "docs/deployment.md",
   "docs/development.md",
   "docs/development-lifecycle.md",
+  "docs/database-migrations.md",
   "docs/git-workflow.md",
   "docs/checklists/development-checklist.md",
   "docs/checklists/review-checklist.md",
   "openspec/project.md",
   "requirements/traceability.md",
   ".github/pull_request_template.md",
+  "skills/nobody-base-work/SKILL.md",
 ];
 
 const requiredTemplatePaths = [
@@ -53,12 +55,15 @@ const requiredTemplatePaths = [
   "templates/module/service.ts.template",
   "templates/module/README.md",
   "templates/api/route.ts.template",
+  "templates/database/change.md",
+  "templates/database/migration-verification.md",
+  "templates/database/rollback.md",
   "templates/tests/service.test.ts.template",
   "templates/tests/api.test.ts.template",
   "templates/tests/e2e.spec.ts.template",
 ];
 
-const requiredPackageScripts = ["guard", "verify", "verify:full"];
+const requiredPackageScripts = ["guard", "verify", "verify:full", "db:generate", "db:migrate"];
 
 const checks: GuardCheck[] = [
   {
@@ -72,9 +77,7 @@ const checks: GuardCheck[] = [
   {
     name: "package scripts",
     run(root) {
-      const packageJson = JSON.parse(read(root, "package.json")) as {
-        scripts?: Record<string, string>;
-      };
+      const packageJson = readPackageJson(root);
 
       return requiredPackageScripts
         .filter((script) => !packageJson.scripts?.[script])
@@ -202,14 +205,83 @@ const checks: GuardCheck[] = [
           "@/src/framework/db",
           "src/framework/db",
           "drizzle-orm",
+          "drizzle-orm/postgres-js",
+          "postgres",
           "better-sqlite3",
         ];
 
-        const matched = blockedImports.find((blocked) => source.includes(blocked));
+        const matched = blockedImports.find((blocked) => importsModule(source, blocked));
         return matched
           ? [`${relative(root, file)} imports forbidden UI-layer dependency: ${matched}`]
           : [];
       });
+    },
+  },
+  {
+    name: "postgresql database governance",
+    run(root) {
+      const failures: string[] = [];
+      const packageJson = readPackageJson(root);
+      const directDependencies = {
+        ...packageJson.dependencies,
+        ...packageJson.devDependencies,
+        ...packageJson.optionalDependencies,
+      };
+
+      if (!packageJson.dependencies?.postgres) {
+        failures.push("package.json must include postgres as the PostgreSQL driver dependency");
+      }
+
+      if (directDependencies["better-sqlite3"]) {
+        failures.push("package.json must not include better-sqlite3 in direct dependencies");
+      }
+
+      const drizzleConfig = read(root, "drizzle.config.ts");
+      if (!drizzleConfig.includes('dialect: "postgresql"')) {
+        failures.push("drizzle.config.ts must use dialect: \"postgresql\"");
+      }
+
+      const envExample = read(root, ".env.example");
+      if (!envExample.includes("DATABASE_PROVIDER=postgres")) {
+        failures.push(".env.example must set DATABASE_PROVIDER=postgres");
+      }
+      if (!/^DATABASE_URL=postgres:\/\//m.test(envExample)) {
+        failures.push(".env.example must use a PostgreSQL DATABASE_URL");
+      }
+
+      const schema = read(root, "src/framework/db/schema.ts");
+      if (!schema.includes("pgTable")) {
+        failures.push("src/framework/db/schema.ts must use pgTable");
+      }
+      for (const forbidden of ["sqliteTable", "drizzle-orm/sqlite-core"]) {
+        if (schema.includes(forbidden)) {
+          failures.push(`src/framework/db/schema.ts must not use ${forbidden}`);
+        }
+      }
+
+      const client = read(root, "src/framework/db/client.ts");
+      if (!client.includes("drizzle-orm/postgres-js")) {
+        failures.push("src/framework/db/client.ts must use drizzle-orm/postgres-js");
+      }
+      for (const forbidden of ["better-sqlite3", "drizzle-orm/better-sqlite3"]) {
+        if (client.includes(forbidden)) {
+          failures.push(`src/framework/db/client.ts must not use ${forbidden}`);
+        }
+      }
+
+      if (!exists(root, "drizzle/meta/_journal.json")) {
+        failures.push("drizzle/meta/_journal.json is required for migration version tracking");
+      }
+
+      const drizzleRoot = path.join(root, "drizzle");
+      const migrationFiles = fs.existsSync(drizzleRoot)
+        ? fs.readdirSync(drizzleRoot).filter((file) => file.endsWith(".sql"))
+        : [];
+      if (migrationFiles.length === 0) {
+        failures.push("drizzle/ must contain at least one committed migration SQL file");
+      }
+
+      return failures;
     },
   },
   {
@@ -234,6 +306,17 @@ export function runChecks(root = process.cwd()): GuardResult {
     passed: failures.length === 0,
     failures,
   };
+}
+
+type PackageJson = {
+  scripts?: Record<string, string>;
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+  optionalDependencies?: Record<string, string>;
+};
+
+function readPackageJson(root: string) {
+  return JSON.parse(read(root, "package.json")) as PackageJson;
 }
 
 function exists(root: string, relativePath: string) {
@@ -264,6 +347,19 @@ function walk(rootPath: string): string[] {
 
 function isSourceFile(file: string) {
   return file.endsWith(".ts") || file.endsWith(".tsx");
+}
+
+function importsModule(source: string, moduleName: string) {
+  const escaped = escapeRegExp(moduleName);
+  return [
+    new RegExp(`from\\s+["']${escaped}(?:/[^"']*)?["']`),
+    new RegExp(`import\\s*\\(\\s*["']${escaped}(?:/[^"']*)?["']\\s*\\)`),
+    new RegExp(`require\\s*\\(\\s*["']${escaped}(?:/[^"']*)?["']\\s*\\)`),
+  ].some((pattern) => pattern.test(source));
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function relative(root: string, file: string) {

@@ -10,7 +10,7 @@ const getCustomersQuerySchema = z.object({
   status: z.enum(["lead", "active", "inactive"]).optional(),
 });
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   const url = new URL(request.url);
   const parsed = getCustomersQuerySchema.safeParse({
     status: url.searchParams.get("status") ?? undefined,
@@ -28,7 +28,7 @@ export function GET(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    data: service.listCustomers(parsed.data),
+    data: await service.listCustomers(parsed.data),
   });
 }
 
@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const customer = service.createCustomer(parsed.data);
+  const customer = await service.createCustomer(parsed.data);
 
   return NextResponse.json(
     {

@@ -3,7 +3,7 @@ import { StatusStrip } from "@/src/components/status-strip";
 const foundationItems = [
   { label: "需求资产", value: "已初始化" },
   { label: "OpenSpec", value: "初始 change" },
-  { label: "数据库", value: "SQLite schema" },
+  { label: "数据库", value: "PostgreSQL schema" },
   { label: "AI", value: "Mock gateway" },
 ];
 

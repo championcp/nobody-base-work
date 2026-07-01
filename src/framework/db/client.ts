@@ -1,37 +1,25 @@
-import fs from "node:fs";
-import path from "node:path";
-import Database from "better-sqlite3";
-import { drizzle } from "drizzle-orm/better-sqlite3";
+import { drizzle } from "drizzle-orm/postgres-js";
+import postgres from "postgres";
 import { env } from "@/src/framework/config/env";
 import * as schema from "./schema";
 
-function resolveSqlitePath(databaseUrl: string) {
-  return databaseUrl.replace(/^file:/, "");
+if (env.DATABASE_PROVIDER !== "postgres") {
+  throw new Error("Only PostgreSQL is supported as the primary database.");
 }
-
-function ensureDatabaseDirectory(databasePath: string) {
-  const directory = path.dirname(databasePath);
-  if (directory && directory !== ".") {
-    fs.mkdirSync(directory, { recursive: true });
-  }
-}
-
-if (env.DATABASE_PROVIDER !== "sqlite") {
-  throw new Error("Foundation MVP only supports sqlite at runtime.");
-}
-
-const databasePath = resolveSqlitePath(env.DATABASE_URL);
-ensureDatabaseDirectory(databasePath);
 
 const globalForDb = globalThis as unknown as {
-  sqlite?: Database.Database;
+  postgresClient?: postgres.Sql;
 };
 
-export const sqlite =
-  globalForDb.sqlite ?? new Database(databasePath, { fileMustExist: false });
+export const postgresClient =
+  globalForDb.postgresClient ??
+  postgres(env.DATABASE_URL, {
+    max: 10,
+    prepare: false,
+  });
 
 if (env.NODE_ENV !== "production") {
-  globalForDb.sqlite = sqlite;
+  globalForDb.postgresClient = postgresClient;
 }
 
-export const db = drizzle(sqlite, { schema });
+export const db = drizzle(postgresClient, { schema });

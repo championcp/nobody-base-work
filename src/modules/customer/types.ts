@@ -25,6 +25,6 @@ export type CustomerListFilter = {
 };
 
 export type CustomerRepository = {
-  listCustomers(filter?: CustomerListFilter): Customer[];
-  createCustomer(record: CustomerCreateRecord): Customer;
+  listCustomers(filter?: CustomerListFilter): Promise<Customer[]>;
+  createCustomer(record: CustomerCreateRecord): Promise<Customer>;
 };

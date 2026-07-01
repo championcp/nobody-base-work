@@ -110,10 +110,10 @@ app/admin/customers/customer-reference-client.tsx
 ## 测试策略
 
 1. service 单元测试使用内存 repository。
-2. API 测试使用临时 SQLite 文件和显式建表。
+2. API 测试使用 PostgreSQL migration 后的 `customers` 表。
 3. E2E 测试访问 `/admin/customers`，验证页面和表单可见。
 4. 运行 `pnpm guard`、`pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm test:api`、`pnpm test:e2e`、`pnpm build`。
 
 ## 回滚策略
 
-回滚代码即可移除参考模块。若本地已运行 `pnpm db:push`，SQLite 中可能保留 `customers` 表，可通过重置本地数据库清理。
+回滚代码即可移除参考模块。若本地已运行 `pnpm db:migrate`，PostgreSQL 中可能保留 `customers` 表，可通过 `pnpm db:reset` 清理本地数据库。

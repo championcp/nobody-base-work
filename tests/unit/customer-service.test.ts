@@ -11,12 +11,12 @@ function createMemoryRepository(): CustomerRepository {
   const customers: Customer[] = [];
 
   return {
-    listCustomers(filter?: CustomerListFilter) {
+    async listCustomers(filter?: CustomerListFilter) {
       return filter?.status
         ? customers.filter((customer) => customer.status === filter.status)
         : customers;
     },
-    createCustomer(record: CustomerCreateRecord) {
+    async createCustomer(record: CustomerCreateRecord) {
       const now = "2026-07-01T00:00:00.000Z";
       const customer: Customer = {
         ...record,
@@ -32,10 +32,10 @@ function createMemoryRepository(): CustomerRepository {
 }
 
 describe("customer service", () => {
-  it("creates a customer with default lead status", () => {
+  it("creates a customer with default lead status", async () => {
     const service = createCustomerService(createMemoryRepository());
 
-    const customer = service.createCustomer({
+    const customer = await service.createCustomer({
       name: "张三",
       phone: "13800138000",
       source: "线下咨询",
@@ -47,32 +47,33 @@ describe("customer service", () => {
     expect(customer.source).toBe("线下咨询");
   });
 
-  it("validates required customer fields", () => {
+  it("validates required customer fields", async () => {
     const service = createCustomerService(createMemoryRepository());
 
-    expect(() =>
+    await expect(
       service.createCustomer({
         name: "",
         phone: "13800138000",
       }),
-    ).toThrow();
+    ).rejects.toThrow();
   });
 
-  it("filters customers by status", () => {
+  it("filters customers by status", async () => {
     const service = createCustomerService(createMemoryRepository());
 
-    service.createCustomer({
+    await service.createCustomer({
       name: "李四",
       phone: "13900139000",
       status: "active",
     });
-    service.createCustomer({
+    await service.createCustomer({
       name: "王五",
       phone: "13700137000",
       status: "inactive",
     });
 
-    expect(service.listCustomers({ status: "active" })).toHaveLength(1);
-    expect(service.listCustomers({ status: "active" })[0]?.name).toBe("李四");
+    const customers = await service.listCustomers({ status: "active" });
+    expect(customers).toHaveLength(1);
+    expect(customers[0]?.name).toBe("李四");
   });
 });

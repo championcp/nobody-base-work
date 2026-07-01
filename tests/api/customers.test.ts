@@ -1,37 +1,30 @@
-import fs from "node:fs";
-import { beforeAll, describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
-const databasePath = `./data/test-customers-api-${process.pid}.db`;
-
-process.env.DATABASE_URL = `file:${databasePath}`;
-process.env.DATABASE_PROVIDER = "sqlite";
+process.env.DATABASE_PROVIDER = "postgres";
+process.env.DATABASE_URL ??= "postgres://nobody:nobody@localhost:5432/nobody_base_work";
 
 let GET: typeof import("@/app/api/customers/route").GET;
 let POST: typeof import("@/app/api/customers/route").POST;
+let postgresClient: typeof import("@/src/framework/db/client").postgresClient;
 
 beforeAll(async () => {
-  fs.rmSync(databasePath, { force: true });
-  const { sqlite } = await import("@/src/framework/db/client");
-  sqlite.exec(`
-    DROP TABLE IF EXISTS customers;
-    CREATE TABLE customers (
-      id text PRIMARY KEY NOT NULL,
-      name text NOT NULL,
-      phone text NOT NULL,
-      source text,
-      note text,
-      status text DEFAULT 'lead' NOT NULL,
-      metadata text,
-      created_at text DEFAULT CURRENT_TIMESTAMP NOT NULL,
-      updated_at text DEFAULT CURRENT_TIMESTAMP NOT NULL
-    );
-    CREATE INDEX customers_phone_idx ON customers (phone);
-    CREATE INDEX customers_status_idx ON customers (status);
-  `);
+  execFileSync("docker", ["compose", "up", "-d", "postgres"], { stdio: "ignore" });
+  execFileSync("pnpm", ["db:migrate"], { stdio: "ignore" });
 
+  const client = await import("@/src/framework/db/client");
+  postgresClient = client.postgresClient;
   const route = await import("@/app/api/customers/route");
   GET = route.GET;
   POST = route.POST;
+});
+
+beforeEach(async () => {
+  await postgresClient`DELETE FROM customers`;
+});
+
+afterAll(async () => {
+  await postgresClient.end({ timeout: 1 });
 });
 
 describe("/api/customers", () => {
@@ -53,7 +46,7 @@ describe("/api/customers", () => {
     expect(createPayload.data.name).toBe("测试客户");
     expect(createPayload.data.status).toBe("lead");
 
-    const listResponse = GET(new Request("http://localhost/api/customers"));
+    const listResponse = await GET(new Request("http://localhost/api/customers"));
     const listPayload = await listResponse.json();
 
     expect(listResponse.status).toBe(200);

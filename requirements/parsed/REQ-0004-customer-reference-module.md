@@ -41,7 +41,7 @@
 
 ## 验收口径
 
-1. `pnpm db:push` 通过。
+1. `pnpm db:migrate` 通过。
 2. `pnpm guard` 通过。
 3. `pnpm lint` 通过。
 4. `pnpm typecheck` 通过。

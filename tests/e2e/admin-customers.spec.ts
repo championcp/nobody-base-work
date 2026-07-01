@@ -1,17 +1,9 @@
 import { execFileSync } from "node:child_process";
-import fs from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test.beforeAll(() => {
-  fs.rmSync("./data/e2e.db", { force: true });
-  execFileSync("pnpm", ["db:push"], {
-    env: {
-      ...process.env,
-      DATABASE_URL: "file:./data/e2e.db",
-      DATABASE_PROVIDER: "sqlite",
-    },
-    stdio: "ignore",
-  });
+  execFileSync("docker", ["compose", "up", "-d", "postgres"], { stdio: "ignore" });
+  execFileSync("pnpm", ["db:migrate"], { stdio: "ignore" });
 });
 
 test("Customer reference page is reachable", async ({ page }) => {

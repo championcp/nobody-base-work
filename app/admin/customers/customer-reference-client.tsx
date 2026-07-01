@@ -50,7 +50,7 @@ export function CustomerReferenceClient() {
     try {
       setCustomers(await fetchCustomers());
     } catch {
-      setMessage("客户数据暂时无法加载，请确认已运行 pnpm db:push。");
+      setMessage("客户数据暂时无法加载，请确认已运行 pnpm db:migrate。");
     } finally {
       setLoading(false);
     }
@@ -67,7 +67,7 @@ export function CustomerReferenceClient() {
       })
       .catch(() => {
         if (!ignore) {
-          setMessage("客户数据暂时无法加载，请确认已运行 pnpm db:push。");
+          setMessage("客户数据暂时无法加载，请确认已运行 pnpm db:migrate。");
         }
       })
       .finally(() => {

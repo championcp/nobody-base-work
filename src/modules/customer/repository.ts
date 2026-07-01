@@ -9,21 +9,21 @@ import type {
 } from "./types";
 
 export const customerRepository: CustomerRepository = {
-  listCustomers(filter?: CustomerListFilter) {
-    const baseQuery = db
-      .select()
-      .from(customers)
-      .orderBy(desc(customers.createdAt));
-
+  async listCustomers(filter?: CustomerListFilter) {
     const rows = filter?.status
-      ? baseQuery.where(eq(customers.status, filter.status)).all()
-      : baseQuery.all();
+      ? await db
+          .select()
+          .from(customers)
+          .where(eq(customers.status, filter.status))
+          .orderBy(desc(customers.createdAt))
+      : await db.select().from(customers).orderBy(desc(customers.createdAt));
 
     return rows.map(mapCustomerRow);
   },
 
-  createCustomer(record: CustomerCreateRecord) {
-    db.insert(customers)
+  async createCustomer(record: CustomerCreateRecord) {
+    const [row] = await db
+      .insert(customers)
       .values({
         id: record.id,
         name: record.name,
@@ -32,9 +32,8 @@ export const customerRepository: CustomerRepository = {
         note: record.note,
         status: record.status,
       })
-      .run();
+      .returning();
 
-    const row = db.select().from(customers).where(eq(customers.id, record.id)).get();
     if (!row) {
       throw new Error("Customer was not created.");
     }

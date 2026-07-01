@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nobody Base Work"
+  short_description: "按 nobody-base-work 底座规范开展业务开发、数据库变更和 PR 交付。"
+  default_prompt: "在 nobody-base-work 仓库内按项目规范完成一个业务开发任务。"

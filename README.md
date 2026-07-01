@@ -12,8 +12,7 @@
 - Tailwind CSS
 - shadcn/ui 基础组件约定
 - Drizzle ORM
-- SQLite 本地默认数据库
-- PostgreSQL 生产部署预留
+- PostgreSQL 单主数据库
 - Zod
 - TanStack Table
 - Apache ECharts
@@ -26,7 +25,8 @@
 
 ```bash
 pnpm install
-pnpm db:push
+docker compose up -d postgres
+pnpm db:migrate
 pnpm db:seed
 pnpm dev
 ```

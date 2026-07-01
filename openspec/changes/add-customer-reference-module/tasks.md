@@ -11,7 +11,7 @@
 - [x] 新增 API 测试。
 - [x] 新增 E2E 页面测试。
 - [x] 更新 README 和 traceability。
-- [x] 运行 `pnpm db:push`。
+- [x] 运行 `pnpm db:migrate`。
 - [x] 运行 `pnpm guard`。
 - [x] 运行 `pnpm lint`。
 - [x] 运行 `pnpm typecheck`。

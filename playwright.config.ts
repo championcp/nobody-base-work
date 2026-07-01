@@ -14,8 +14,10 @@ export default defineConfig({
     command: "pnpm exec next dev --port 3100",
     url: "http://127.0.0.1:3100",
     env: {
-      DATABASE_URL: "file:./data/e2e.db",
-      DATABASE_PROVIDER: "sqlite",
+      DATABASE_URL:
+        process.env.DATABASE_URL ??
+        "postgres://nobody:nobody@localhost:5432/nobody_base_work",
+      DATABASE_PROVIDER: "postgres",
       AI_GATEWAY_MODE: "mock",
     },
     reuseExistingServer: !process.env.CI,

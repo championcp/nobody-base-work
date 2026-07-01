@@ -1,5 +1,5 @@
 # Database
 
-本地默认使用 SQLite，schema 位于 `schema.ts`，client 位于 `client.ts`。
+本项目采用 PostgreSQL 作为单主数据库。schema 位于 `schema.ts`，client 位于 `client.ts`。
 
-Foundation MVP 仅启用 SQLite。PostgreSQL 需要后续 OpenSpec change 明确迁移策略后再启用。
+开发、测试和交付环境都应使用 PostgreSQL。SQLite 不再作为主路径。

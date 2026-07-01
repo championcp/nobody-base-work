@@ -13,7 +13,7 @@
 ## 范围
 
 1. 新增 Customer Reference Module。
-2. 新增 `customers` SQLite 表。
+2. 新增 `customers` PostgreSQL 表。
 3. 新增 `/admin/customers` 管理端页面。
 4. 新增 `/api/customers` API。
 5. 新增 service、API、E2E 测试。
@@ -31,4 +31,4 @@
 ## 风险
 
 1. 该模块仅是参考样板，不应被包装成底座默认完整业务能力。
-2. 数据库新增表需要运行 `pnpm db:push` 后本地可用。
+2. 数据库新增表需要运行 `pnpm db:migrate` 后本地可用。
