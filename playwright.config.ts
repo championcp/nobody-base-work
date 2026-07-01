@@ -7,12 +7,19 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:3000",
+    baseURL: "http://127.0.0.1:3100",
     trace: "on-first-retry",
   },
   webServer: {
-    command: "pnpm dev",
-    url: "http://127.0.0.1:3000",
+    command: "pnpm exec next dev --port 3100",
+    url: "http://127.0.0.1:3100",
+    env: {
+      DATABASE_URL:
+        process.env.DATABASE_URL ??
+        "postgres://nobody:nobody@localhost:5432/nobody_base_work",
+      DATABASE_PROVIDER: "postgres",
+      AI_GATEWAY_MODE: "mock",
+    },
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

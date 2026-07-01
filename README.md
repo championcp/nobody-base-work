@@ -36,6 +36,7 @@ pnpm dev
 - `/admin`
 - `/admin/requirements`
 - `/admin/openspec`
+- `/admin/customers`
 - `/admin/datasources`
 - `/admin/dashboard`
 - `/admin/products`
@@ -61,6 +62,7 @@ pnpm build
 - `app/`：Next.js App Router 页面与 API。
 - `src/framework/`：配置、数据库、权限、审计、文件等底座能力。
 - `src/modules/`：业务模块骨架，业务逻辑不得绕过 service 层。
+- `src/modules/customer/`：客户管理参考模块，用于示范标准业务开发闭环。
 - `src/ai/`：AI gateway、tool registry、prompt、schema 的 mock 结构。
 - `src/platform/`：平台 adapter 抽象和 mock/stub。
 - `tests/`：单元、API、E2E 示例测试。

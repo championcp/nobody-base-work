@@ -1,0 +1,21 @@
+# Tasks: add-customer-reference-module
+
+- [x] 创建原始需求、结构化需求和决策记录。
+- [x] 创建 OpenSpec proposal/design/tasks/spec。
+- [x] 新增 `customers` 数据库 schema。
+- [x] 新增 customer 模块 types/schema/service/repository/README。
+- [x] 新增 `/api/customers` API。
+- [x] 新增 `/admin/customers` 页面。
+- [x] 更新管理端导航。
+- [x] 新增 service 单元测试。
+- [x] 新增 API 测试。
+- [x] 新增 E2E 页面测试。
+- [x] 更新 README 和 traceability。
+- [x] 运行 `pnpm db:migrate`。
+- [x] 运行 `pnpm guard`。
+- [x] 运行 `pnpm lint`。
+- [x] 运行 `pnpm typecheck`。
+- [x] 运行 `pnpm test`。
+- [x] 运行 `pnpm test:api`。
+- [x] 运行 `pnpm test:e2e`。
+- [x] 运行 `pnpm build`。

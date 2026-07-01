@@ -13,6 +13,7 @@
 | `SRC-0002` | `REQ-0002` | `DEC-0002` | `openspec/changes/add-git-workflow-governance` | `AGENTS.md`, `docs/git-workflow.md`, `docs/development.md`, `.github/pull_request_template.md` | `pnpm lint`, `pnpm typecheck` | Done |
 | `SRC-0003` | `REQ-0003` | `DEC-0003` | `openspec/changes/add-development-governance-guardrails` | `AGENTS.md`, `docs/development-lifecycle.md`, `docs/checklists/*`, `templates/*`, `scripts/guard-development-flow.ts`, `package.json` | `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:api`, `pnpm build` | Done |
 | `SRC-0005` | `REQ-0005` | `DEC-0005` | `openspec/changes/switch-foundation-database-to-postgresql` | `src/framework/db/*`, `drizzle/`, `drizzle.config.ts`, `docker-compose.yml`, `.env.example`, `scripts/*`, `docs/*`, `templates/database/*`, `skills/nobody-base-work/*`, `.github/pull_request_template.md`, `package.json` | `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:seed`, `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:api`, `pnpm test:e2e`, `pnpm build`, `quick_validate.py skills/nobody-base-work` | Done |
+| `SRC-0004` | `REQ-0004` | `DEC-0004` | `openspec/changes/add-customer-reference-module` | `src/modules/customer/*`, `src/framework/db/schema.ts`, `app/api/customers/route.ts`, `app/admin/customers/*`, `src/components/navigation/nav-data.ts`, `README.md` | `pnpm db:migrate`, `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:api`, `pnpm test:e2e`, `pnpm build` | Done |
 
 ## Verification Record
 
@@ -43,14 +44,12 @@
 - `pnpm test:api`: passed.
 - `pnpm build`: passed.
 
-2026-07-01 PostgreSQL governance completion:
+2026-07-01 Customer reference module:
 
-- `quick_validate.py skills/nobody-base-work`: passed.
+- `pnpm db:migrate`: passed.
 - `pnpm guard`: passed.
 - `pnpm lint`: passed.
 - `pnpm typecheck`: passed.
-- `pnpm db:migrate`: passed.
-- `pnpm db:seed`: passed.
 - `pnpm test`: passed.
 - `pnpm test:api`: passed.
 - `pnpm test:e2e`: passed.
@@ -67,4 +66,31 @@
 - `pnpm typecheck`: passed.
 - `pnpm test`: passed.
 - `pnpm test:api`: passed.
+- `pnpm build`: passed.
+
+2026-07-01 PostgreSQL governance completion:
+
+- `quick_validate.py skills/nobody-base-work`: passed.
+- `pnpm guard`: passed.
+- `pnpm lint`: passed.
+- `pnpm typecheck`: passed.
+- `pnpm db:migrate`: passed.
+- `pnpm db:seed`: passed.
+- `pnpm test`: passed.
+- `pnpm test:api`: passed.
+- `pnpm test:e2e`: passed.
+- `pnpm build`: passed.
+
+2026-07-01 PR #5 conflict resolution:
+
+- `pnpm db:generate`: passed.
+- `docker compose up -d postgres`: passed.
+- `pnpm db:migrate`: passed.
+- `pnpm db:seed`: passed.
+- `pnpm guard`: passed.
+- `pnpm lint`: passed.
+- `pnpm typecheck`: passed.
+- `pnpm test`: passed.
+- `pnpm test:api`: passed.
+- `pnpm test:e2e`: passed.
 - `pnpm build`: passed.

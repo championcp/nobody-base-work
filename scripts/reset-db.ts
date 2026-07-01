@@ -3,6 +3,7 @@ import { postgresClient } from "@/src/framework/db/client";
 
 const tables = [
   "audit_logs",
+  "customers",
   "files",
   "tasks",
   "requirements",
