@@ -138,6 +138,26 @@ export const files = sqliteTable(
   }),
 );
 
+export const customers = sqliteTable(
+  "customers",
+  {
+    id: text("id").primaryKey().$defaultFn(crypto.randomUUID),
+    name: text("name").notNull(),
+    phone: text("phone").notNull(),
+    source: text("source"),
+    note: text("note"),
+    status: text("status", { enum: ["lead", "active", "inactive"] })
+      .notNull()
+      .default("lead"),
+    metadata,
+    ...timestamps,
+  },
+  (table) => ({
+    phoneIdx: index("customers_phone_idx").on(table.phone),
+    statusIdx: index("customers_status_idx").on(table.status),
+  }),
+);
+
 export const auditLogs = sqliteTable(
   "audit_logs",
   {
