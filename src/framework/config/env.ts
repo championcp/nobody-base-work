@@ -6,9 +6,11 @@ const envSchema = z.object({
     .default("development"),
   APP_NAME: z.string().default("Nobody Base Work"),
   APP_URL: z.string().url().default("http://localhost:3000"),
-  DATABASE_PROVIDER: z.enum(["sqlite", "postgres"]).default("sqlite"),
-  DATABASE_URL: z.string().default("file:./data/dev.db"),
-  POSTGRES_URL: z.string().optional().default(""),
+  DATABASE_PROVIDER: z.literal("postgres").default("postgres"),
+  DATABASE_URL: z
+    .string()
+    .url()
+    .default("postgres://nobody:nobody@localhost:5432/nobody_base_work"),
   AI_GATEWAY_MODE: z.enum(["mock"]).default("mock"),
   AI_API_KEY: z.string().optional().default(""),
 });

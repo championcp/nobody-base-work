@@ -1,22 +1,36 @@
 import { sql } from "drizzle-orm";
-import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import {
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+} from "drizzle-orm/pg-core";
 
 const timestamps = {
-  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
-  updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+  createdAt: timestamp("created_at", { mode: "string", withTimezone: true })
+    .notNull()
+    .defaultNow(),
+  updatedAt: timestamp("updated_at", { mode: "string", withTimezone: true })
+    .notNull()
+    .defaultNow(),
 };
 
-const metadata = text("metadata", { mode: "json" }).$type<Record<string, unknown>>();
+const metadata = () => jsonb("metadata").$type<Record<string, unknown>>();
 
-export const projects = sqliteTable(
+export const projects = pgTable(
   "projects",
   {
     id: text("id").primaryKey().$defaultFn(crypto.randomUUID),
     name: text("name").notNull(),
     slug: text("slug").notNull(),
-    status: text("status", { enum: ["active", "archived"] }).notNull().default("active"),
+    status: text("status", { enum: ["active", "archived"] })
+      .notNull()
+      .default("active"),
     description: text("description"),
-    metadata,
+    metadata: metadata(),
     ...timestamps,
   },
   (table) => ({
@@ -24,7 +38,7 @@ export const projects = sqliteTable(
   }),
 );
 
-export const requirementSources = sqliteTable(
+export const requirementSources = pgTable(
   "requirement_sources",
   {
     id: text("id").primaryKey().$defaultFn(crypto.randomUUID),
@@ -37,7 +51,7 @@ export const requirementSources = sqliteTable(
       .notNull()
       .default("manual"),
     content: text("content").notNull(),
-    metadata,
+    metadata: metadata(),
     ...timestamps,
   },
   (table) => ({
@@ -46,7 +60,7 @@ export const requirementSources = sqliteTable(
   }),
 );
 
-export const requirements = sqliteTable(
+export const requirements = pgTable(
   "requirements",
   {
     id: text("id").primaryKey().$defaultFn(crypto.randomUUID),
@@ -64,7 +78,7 @@ export const requirements = sqliteTable(
       .notNull()
       .default("medium"),
     openspecChangeId: text("openspec_change_id"),
-    metadata,
+    metadata: metadata(),
     ...timestamps,
   },
   (table) => ({
@@ -73,7 +87,7 @@ export const requirements = sqliteTable(
   }),
 );
 
-export const decisions = sqliteTable(
+export const decisions = pgTable(
   "decisions",
   {
     id: text("id").primaryKey().$defaultFn(crypto.randomUUID),
@@ -85,7 +99,7 @@ export const decisions = sqliteTable(
       .default("accepted"),
     rationale: text("rationale").notNull(),
     impact: text("impact"),
-    metadata,
+    metadata: metadata(),
     ...timestamps,
   },
   (table) => ({
@@ -93,7 +107,7 @@ export const decisions = sqliteTable(
   }),
 );
 
-export const tasks = sqliteTable(
+export const tasks = pgTable(
   "tasks",
   {
     id: text("id").primaryKey().$defaultFn(crypto.randomUUID),
@@ -111,7 +125,7 @@ export const tasks = sqliteTable(
       .notNull()
       .default("todo"),
     openspecTaskRef: text("openspec_task_ref"),
-    metadata,
+    metadata: metadata(),
     ...timestamps,
   },
   (table) => ({
@@ -120,7 +134,7 @@ export const tasks = sqliteTable(
   }),
 );
 
-export const files = sqliteTable(
+export const files = pgTable(
   "files",
   {
     id: text("id").primaryKey().$defaultFn(crypto.randomUUID),
@@ -130,7 +144,7 @@ export const files = sqliteTable(
     mimeType: text("mime_type"),
     size: integer("size"),
     checksum: text("checksum"),
-    metadata,
+    metadata: metadata(),
     ...timestamps,
   },
   (table) => ({
@@ -138,7 +152,7 @@ export const files = sqliteTable(
   }),
 );
 
-export const auditLogs = sqliteTable(
+export const auditLogs = pgTable(
   "audit_logs",
   {
     id: text("id").primaryKey().$defaultFn(crypto.randomUUID),
@@ -149,8 +163,10 @@ export const auditLogs = sqliteTable(
     riskLevel: text("risk_level", { enum: ["low", "medium", "high"] })
       .notNull()
       .default("low"),
-    detail: text("detail", { mode: "json" }).$type<Record<string, unknown>>(),
-    createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+    detail: jsonb("detail").$type<Record<string, unknown>>(),
+    createdAt: timestamp("created_at", { mode: "string", withTimezone: true })
+      .notNull()
+      .default(sql`now()`),
   },
   (table) => ({
     actionIdx: index("audit_logs_action_idx").on(table.action),

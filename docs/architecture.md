@@ -20,20 +20,21 @@ Foundation MVP 使用本地优先的单体 Next.js App Router 架构。当前目
 
 ## 数据库
 
-本地默认 SQLite：
+本项目采用 PostgreSQL 单主数据库，开发、测试和交付环境保持一致：
 
 ```env
-DATABASE_PROVIDER=sqlite
-DATABASE_URL=file:./data/dev.db
+DATABASE_PROVIDER=postgres
+DATABASE_URL=postgres://nobody:nobody@localhost:5432/nobody_base_work
 ```
 
-生产 PostgreSQL 仅预留：
+正式结构变更应使用 Drizzle migration：
 
-```env
-POSTGRES_URL=
+```bash
+pnpm db:generate
+pnpm db:migrate
 ```
 
-启用 PostgreSQL 前必须新增 OpenSpec change，明确 schema、迁移、部署和回滚方案。
+`pnpm db:push` 仅用于本地临时验证，不作为交付或生产升级路径。
 
 ## AI 边界
 
@@ -55,4 +56,4 @@ AI 不得直接发布内容、删除数据、执行任意 SQL 或绕过人工确
 
 1. 当前数据库 client 只面向 Node runtime，不应在前端组件中导入。
 2. 当前 AI 和平台能力都是 mock/stub，不具备真实外部调用能力。
-3. PostgreSQL 仅配置预留，不是已验证生产实现。
+3. 数据库迁移脚本必须提交 Git，避免甲方环境结构漂移。

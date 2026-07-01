@@ -12,6 +12,7 @@
 | `SRC-0001` | `REQ-0001` | `DEC-0001` | `foundation: Delivery Foundation Capability` | `Dockerfile`, `docker-compose.yml`, `.env.example`, `docs/deployment.md` | `pnpm build` | Done |
 | `SRC-0002` | `REQ-0002` | `DEC-0002` | `openspec/changes/add-git-workflow-governance` | `AGENTS.md`, `docs/git-workflow.md`, `docs/development.md`, `.github/pull_request_template.md` | `pnpm lint`, `pnpm typecheck` | Done |
 | `SRC-0003` | `REQ-0003` | `DEC-0003` | `openspec/changes/add-development-governance-guardrails` | `AGENTS.md`, `docs/development-lifecycle.md`, `docs/checklists/*`, `templates/*`, `scripts/guard-development-flow.ts`, `package.json` | `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:api`, `pnpm build` | Done |
+| `SRC-0005` | `REQ-0005` | `DEC-0005` | `openspec/changes/switch-foundation-database-to-postgresql` | `src/framework/db/*`, `drizzle/`, `drizzle.config.ts`, `docker-compose.yml`, `.env.example`, `scripts/*`, `docs/*`, `package.json` | `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:seed`, `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:api`, `pnpm build` | Done |
 
 ## Verification Record
 
@@ -35,6 +36,19 @@
 
 2026-07-01 Development governance guardrails:
 
+- `pnpm guard`: passed.
+- `pnpm lint`: passed.
+- `pnpm typecheck`: passed.
+- `pnpm test`: passed.
+- `pnpm test:api`: passed.
+- `pnpm build`: passed.
+
+2026-07-01 PostgreSQL primary database:
+
+- `pnpm db:generate`: passed.
+- `docker compose up -d postgres`: passed.
+- `pnpm db:migrate`: passed.
+- `pnpm db:seed`: passed.
 - `pnpm guard`: passed.
 - `pnpm lint`: passed.
 - `pnpm typecheck`: passed.

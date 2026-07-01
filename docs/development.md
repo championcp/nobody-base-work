@@ -13,7 +13,8 @@
 
 ```bash
 pnpm install
-pnpm db:push
+docker compose up -d postgres
+pnpm db:migrate
 pnpm db:seed
 pnpm dev
 ```
@@ -29,6 +30,7 @@ pnpm dev
 7. 业务开发流程必须遵循 `docs/development-lifecycle.md`。
 8. 新增模块、API、测试和 OpenSpec change 优先使用 `templates/`。
 9. 提交前必须运行 `pnpm guard`。
+10. 数据库结构变更必须提交 Drizzle migration，正式环境不得使用 `pnpm db:push`。
 
 ## 测试
 

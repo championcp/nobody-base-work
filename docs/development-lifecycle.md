@@ -133,6 +133,7 @@ API route 必须使用 Zod 校验外部输入。页面只负责展示和调用 A
 | 页面路由 | E2E test |
 | 配置或构建 | `pnpm build` |
 | 规范或目录结构 | `pnpm guard` |
+| 数据库结构 | `pnpm db:generate` + `pnpm db:migrate` |
 
 推荐使用 `templates/tests/`。
 

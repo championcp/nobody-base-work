@@ -22,8 +22,7 @@
 ## 技术约束
 
 - 使用 Next.js App Router、TypeScript、pnpm、Tailwind CSS。
-- 使用 Drizzle ORM，SQLite 作为本地默认数据库。
-- 预留 PostgreSQL 生产部署能力，但 Foundation MVP 不启用 PostgreSQL 实现。
+- 使用 Drizzle ORM，PostgreSQL 作为开发、测试和交付的单主数据库。
 - 使用 Zod 校验所有外部输入。
 - 使用 Vitest 和 Playwright 建立测试基础。
 - 不引入微服务、Kubernetes、复杂低代码运行时或强云依赖。
