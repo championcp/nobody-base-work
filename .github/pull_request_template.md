@@ -13,6 +13,11 @@
 - 接口变更：
 - 配置变更：
 - 数据库变更：
+  - [ ] 无数据库结构变更
+  - [ ] 已提交 Drizzle migration
+  - [ ] 已在 PostgreSQL 执行 `pnpm db:migrate`
+  - [ ] 已说明回滚策略
+  - [ ] 未将 `pnpm db:push` 作为交付或升级命令
 - 兼容性影响：
 
 ## 验证结果
@@ -35,4 +40,5 @@
 - [ ] 已更新 `requirements/traceability.md`
 - [ ] 未绕过 service 层写业务逻辑
 - [ ] 未在 UI 中直接写数据库查询
+- [ ] 数据库变更已遵循 `docs/database-migrations.md`
 - [ ] 未提交密钥、本地数据库、构建产物或测试产物

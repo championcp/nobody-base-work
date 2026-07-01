@@ -15,8 +15,12 @@
 - `scripts/migrate.ts`
 - `scripts/seed.ts`
 - `scripts/reset-db.ts`
+- `scripts/guard-development-flow.ts`
 - `docker-compose.yml`
 - `.env.example`
+- `docs/database-migrations.md`
+- `templates/database/`
+- `skills/nobody-base-work/SKILL.md`
 
 ## 数据结构
 
@@ -54,6 +58,14 @@ Docker Compose 提供 `postgres` 服务，默认用户名、密码和数据库�
 3. `pnpm db:push` 仅允许本地临时验证。
 4. migration 文件必须提交 Git。
 
+## 治理同步
+
+1. `docs/database-migrations.md` 固化数据库结构变更、验证和回滚流程。
+2. `templates/database/` 提供数据库变更、migration 验证和回滚模板。
+3. PR 模板要求说明数据库影响、PostgreSQL migration 验证和回滚策略。
+4. `skills/nobody-base-work/SKILL.md` 为 AI 工具提供项目级业务开发和数据库变更流程。
+5. `pnpm guard` 校验 PostgreSQL 单主配置、依赖、schema、client 和 migration 文件存在性。
+
 ## 安全边界
 
 1. 数据库连接只通过环境变量注入。
@@ -68,6 +80,7 @@ Docker Compose 提供 `postgres` 服务，默认用户名、密码和数据库�
 4. 运行 `pnpm typecheck`。
 5. 运行 `pnpm test`。
 6. 运行 `pnpm build`。
+7. 运行项目级 skill 结构校验。
 
 ## 回滚策略
 

@@ -55,3 +55,32 @@ The system MUST NOT depend on SQLite runtime packages for the primary database p
 
 - Given reviewers inspect `package.json`
 - Then `better-sqlite3` is not a dependency
+
+### PostgreSQL Governance Guard
+
+The system MUST guard the PostgreSQL single-primary path through repository checks.
+
+#### Scenario: guard is executed
+
+- Given developers run `pnpm guard`
+- Then it verifies PostgreSQL config, driver dependency, Drizzle PostgreSQL schema, PostgreSQL client, and migration files
+- And it fails when direct SQLite runtime dependencies are reintroduced
+
+### Database Migration Documentation
+
+The system MUST provide executable guidance for database structure changes.
+
+#### Scenario: database workflow is inspected
+
+- Given developers inspect repository documentation and templates
+- Then `docs/database-migrations.md` explains generation, verification, delivery, and rollback rules
+- And `templates/database/` provides database change, migration verification, and rollback templates
+
+### Project AI Skill
+
+The system MUST provide a project-level AI skill for future business development.
+
+#### Scenario: AI tool starts project work
+
+- Given AI tools inspect `skills/nobody-base-work/SKILL.md`
+- Then they can identify the required requirements, OpenSpec, Git, PostgreSQL migration, guard, and PR workflow

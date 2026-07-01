@@ -13,6 +13,8 @@
 7. 业务开发必须遵循 `docs/development-lifecycle.md`。
 8. 新模块、需求、OpenSpec change、API 和测试优先使用 `templates/` 下的模板。
 9. 提交前必须运行 `pnpm guard`；常规开发完成后优先运行 `pnpm verify`。
+10. 涉及数据库结构变更时必须遵循 `docs/database-migrations.md`。
+11. AI 工具进行业务开发时应先阅读 `skills/nobody-base-work/SKILL.md`。
 
 ## 架构边界
 
@@ -69,6 +71,6 @@
 ## Guard 规则
 
 1. `pnpm guard` 是底座规范守门脚本，提交前必须通过。
-2. guard 覆盖目录完整性、OpenSpec change 结构、requirements 结构、模块骨架、API Zod 校验、页面层数据库访问禁用、模板完整性和 traceability 基础校验。
+2. guard 覆盖目录完整性、OpenSpec change 结构、requirements 结构、模块骨架、API Zod 校验、页面层数据库访问禁用、PostgreSQL 单主数据库规则、模板完整性和 traceability 基础校验。
 3. guard 失败时必须优先修复规范问题，不得通过删除检查项绕过。
 4. 修改 guard 规则本身必须创建 OpenSpec change，并在 PR 中说明新增或放宽的检查项。

@@ -20,6 +20,8 @@
 5. 新增 `db:migrate` 脚本。
 6. 生成 PostgreSQL 初始 migration。
 7. 移除 SQLite 运行依赖。
+8. 补齐 PostgreSQL migration SOP、数据库模板、PR 检查项和项目级 AI skill。
+9. 增强 guard，显式校验 PostgreSQL 单主数据库路径。
 
 ## 不做什么
 

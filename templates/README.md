@@ -8,6 +8,7 @@
 - `requirement/`：原始需求、结构化需求、决策和追溯行模板。
 - `module/`：业务模块 types/schema/service/README 模板。
 - `api/`：API route 模板。
+- `database/`：数据库结构变更、migration 验证和回滚模板。
 - `tests/`：service、API、E2E 测试模板。
 
 ## 使用原则

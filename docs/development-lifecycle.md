@@ -122,7 +122,22 @@ API route 必须使用 Zod 校验外部输入。页面只负责展示和调用 A
 
 推荐使用 `templates/api/route.ts`。
 
-## 8. 测试
+## 8. 数据库变更
+
+数据库以 PostgreSQL 为单主路径。任何数据库结构变更都必须遵循 `docs/database-migrations.md`。
+
+要求：
+
+1. 先更新 requirements、decision 和 OpenSpec change。
+2. 修改 `src/framework/db/schema.ts` 后执行 `pnpm db:generate`。
+3. 审查并提交 `drizzle/` 下的 migration。
+4. 使用 PostgreSQL 执行 `pnpm db:migrate` 验证。
+5. PR 中说明数据库影响、升级验证和回滚策略。
+6. 不得把 `pnpm db:push` 作为正式交付或升级命令。
+
+推荐使用 `templates/database/`。
+
+## 9. 测试
 
 按改动范围选择测试：
 
@@ -137,7 +152,7 @@ API route 必须使用 Zod 校验外部输入。页面只负责展示和调用 A
 
 推荐使用 `templates/tests/`。
 
-## 9. Traceability
+## 10. Traceability
 
 完成任务后必须更新 `requirements/traceability.md`。
 
@@ -151,7 +166,7 @@ API route 必须使用 Zod 校验外部输入。页面只负责展示和调用 A
 6. Tests。
 7. Status。
 
-## 10. 提交前检查
+## 11. 提交前检查
 
 提交前必须运行：
 
@@ -175,7 +190,7 @@ pnpm verify
 pnpm verify:full
 ```
 
-## 11. PR 与合并
+## 12. PR 与合并
 
 PR 必须包含：
 

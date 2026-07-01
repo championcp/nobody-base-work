@@ -17,3 +17,9 @@
 - [x] 运行 `pnpm test`。
 - [x] 运行 `pnpm build`。
 - [x] 更新 traceability。
+- [x] 新增数据库 migration SOP 文档。
+- [x] 新增数据库变更、migration 验证和回滚模板。
+- [x] 新增项目级 AI skill。
+- [x] 更新 PR 模板和开发/评审清单。
+- [x] 增强 `pnpm guard` 的 PostgreSQL 单主数据库检查。
+- [x] 校验项目级 AI skill 结构。
