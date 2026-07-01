@@ -26,15 +26,31 @@ pnpm dev
 4. UI 不直接查询数据库。
 5. 不写死密钥和连接信息。
 6. 不扩大 Foundation MVP 范围。
+7. 业务开发流程必须遵循 `docs/development-lifecycle.md`。
+8. 新增模块、API、测试和 OpenSpec change 优先使用 `templates/`。
+9. 提交前必须运行 `pnpm guard`。
 
 ## 测试
 
 ```bash
+pnpm guard
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm test:api
 pnpm test:e2e
+```
+
+常规开发完成后优先运行：
+
+```bash
+pnpm verify
+```
+
+涉及页面、路由和端到端流程时运行：
+
+```bash
+pnpm verify:full
 ```
 
 ## 完成任务

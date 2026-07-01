@@ -1,0 +1,5 @@
+export type <ModuleName> = {
+  id: string;
+  name: string;
+  status: "draft" | "active" | "archived";
+};

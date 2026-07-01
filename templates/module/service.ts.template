@@ -1,0 +1,6 @@
+import { create<ModuleName>Schema, type Create<ModuleName>Input } from "./schema";
+import type { <ModuleName> } from "./types";
+
+export function create<ModuleName>Draft(input: Create<ModuleName>Input): <ModuleName> {
+  return create<ModuleName>Schema.parse(input);
+}

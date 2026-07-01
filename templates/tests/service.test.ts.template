@@ -1,0 +1,7 @@
+import { describe, expect, it } from "vitest";
+
+describe("<module> service", () => {
+  it("validates input", () => {
+    expect(true).toBe(true);
+  });
+});
