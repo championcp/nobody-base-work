@@ -1,0 +1,61 @@
+# AGENTS.md
+
+本文件定义 AI 编程代理在 `nobody-base-work` 仓库中的协作规则。默认使用中文沟通、注释、提交说明和 PR 说明。
+
+## 工作前置
+
+1. 修改前必须先阅读相关 `requirements/` 与 `openspec/` 内容。
+2. 重大修改必须先创建或更新 OpenSpec change。
+3. 不确定的信息必须明确说明，不得臆造。
+4. 优先最小改动，保持向后兼容。
+5. 每次完成任务后必须更新 `requirements/traceability.md`。
+6. 每次完成任务后必须运行与改动范围匹配的测试。
+
+## 架构边界
+
+1. 页面只负责展示和调用 action/API。
+2. 业务逻辑必须放在 `src/modules/*/service.ts` 或 `src/framework`。
+3. UI 组件不得直接写数据库查询。
+4. 数据库访问集中在 framework/db 或 service 层。
+5. 所有外部输入必须使用 Zod 校验。
+6. 不得写死平台密钥、AI Key 或数据库连接信息。
+7. 不得绕过人工确认执行高风险外部操作。
+8. 不得直接执行 AI 生成的任意 SQL。
+9. 平台发布操作必须默认人工确认，第一阶段只允许 mock/stub。
+
+## OpenSpec 规则
+
+1. 新能力、接口变更、数据结构变更、AI 行为变更、外部平台接入都必须先创建 change。
+2. change 至少包含 `proposal.md`、`design.md`、`tasks.md` 和对应 spec。
+3. 开发必须以 `tasks.md` 为执行依据。
+4. 每完成一个 OpenSpec task，必须更新任务状态。
+5. 不得自由扩展第一阶段范围。
+
+## Git 工作流规则
+
+1. 默认不得直接在 `master` 上开发业务功能、修复或流程变更。
+2. 开始修改前必须运行 `git status --short --branch`，确认当前分支和未提交变更。
+3. 新开发默认从最新 `master` 创建分支，AI 工具使用 `codex/` 前缀，例如 `codex/add-customer-management`。
+4. 分支名应优先与 OpenSpec change id 对齐，例如 `codex/add-git-workflow-governance`。
+5. 不得使用 `git reset --hard`、`git checkout --`、强制推送等破坏性命令，除非用户明确要求。
+6. 不得提交无关改动、数据库本地文件、密钥、`.env`、测试产物或构建产物。
+7. 提交前必须检查 `git diff` 和 `git status --short`。
+8. 提交信息默认使用中文，格式为 `<type>: <摘要>`，例如 `docs: 固化 Git 工作流规则`。
+9. 每个 PR 必须说明关联的 requirements、OpenSpec change、主要改动、验证命令、风险和未完成事项。
+10. PR 合并到 `master` 前必须通过必要检查；未经确认不得由 AI 直接合并远端 `master`。
+
+## 代码规则
+
+1. 使用 TypeScript strict 模式。
+2. Schema 与类型优先放在模块内 `schema.ts` 和 `types.ts`。
+3. service 层负责校验、业务规则和数据访问编排。
+4. 页面、组件不得承载业务规则。
+5. 新增配置必须说明用途、默认值和生效条件。
+6. 不新增依赖，除非需求明确且已有规格支持。
+
+## 测试规则
+
+1. service 逻辑至少有单元测试示例或覆盖。
+2. API 变更必须补充 API 测试。
+3. 页面路由变更必须补充或更新 Playwright 测试。
+4. 测试失败不得忽略，除非在交付说明中明确阻塞原因和复现命令。

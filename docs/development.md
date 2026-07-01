@@ -1,0 +1,55 @@
+# Development
+
+## 开发前检查
+
+1. 阅读相关 `requirements/` 文件。
+2. 阅读相关 `openspec/` change 或 spec。
+3. 确认任务是否需要新增 OpenSpec change。
+4. 确认是否涉及接口、数据库、配置或外部平台边界。
+5. 运行 `git status --short --branch`，确认当前分支和未提交变更。
+6. 如果不是只读排查，默认从最新 `master` 创建工作分支。
+
+## 本地启动
+
+```bash
+pnpm install
+pnpm db:push
+pnpm db:seed
+pnpm dev
+```
+
+## 开发规则
+
+1. 页面只负责展示和调用 API/action。
+2. 业务逻辑写入 `src/modules/*/service.ts` 或 `src/framework`。
+3. 输入校验使用 Zod。
+4. UI 不直接查询数据库。
+5. 不写死密钥和连接信息。
+6. 不扩大 Foundation MVP 范围。
+
+## 测试
+
+```bash
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm test:api
+pnpm test:e2e
+```
+
+## 完成任务
+
+1. 更新相关 OpenSpec tasks。
+2. 更新 `requirements/traceability.md`。
+3. 运行测试。
+4. 在交付说明中列出未完成事项和风险。
+
+## Git 工作流
+
+详细规则见 `docs/git-workflow.md`。核心原则：
+
+1. 不直接在 `master` 上做业务开发。
+2. 分支名优先使用 `codex/<openspec-change-id>`。
+3. 提交前必须检查 diff、运行测试、确认没有密钥和无关文件。
+4. PR 必须关联 requirements、OpenSpec change、测试结果和风险说明。
+5. 合并远端 `master` 前必须通过审查和检查。

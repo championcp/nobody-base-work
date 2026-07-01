@@ -1,0 +1,15 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: file:./data/dev.db
+      DATABASE_PROVIDER: sqlite
+      AI_GATEWAY_MODE: mock
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
