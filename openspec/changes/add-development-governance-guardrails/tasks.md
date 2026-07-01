@@ -1,0 +1,22 @@
+# Tasks: add-development-governance-guardrails
+
+- [x] 创建 OpenSpec change。
+- [x] 新增开发生命周期 SOP。
+- [x] 新增开发 checklist。
+- [x] 新增评审 checklist。
+- [x] 新增 OpenSpec change 模板。
+- [x] 新增 requirements 模板。
+- [x] 新增 module 模板。
+- [x] 新增 API 模板。
+- [x] 新增 tests 模板。
+- [x] 新增 `pnpm guard` 脚本。
+- [x] 新增 `pnpm verify` 和 `pnpm verify:full` 脚本。
+- [x] 新增 guard 单元测试。
+- [x] 更新 `AGENTS.md`。
+- [x] 更新 `docs/development.md`。
+- [x] 更新 requirements 和 traceability。
+- [x] 运行 `pnpm guard`。
+- [x] 运行 `pnpm lint`。
+- [x] 运行 `pnpm typecheck`。
+- [x] 运行 `pnpm test`。
+- [x] 运行 `pnpm build`。

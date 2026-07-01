@@ -11,6 +11,7 @@
 | `SRC-0001` | `REQ-0001` | `DEC-0001` | `foundation: Test Foundation Capability` | `vitest.config.ts`, `playwright.config.ts`, `tests/` | `pnpm test`, `pnpm test:api`, `pnpm test:e2e` | Done |
 | `SRC-0001` | `REQ-0001` | `DEC-0001` | `foundation: Delivery Foundation Capability` | `Dockerfile`, `docker-compose.yml`, `.env.example`, `docs/deployment.md` | `pnpm build` | Done |
 | `SRC-0002` | `REQ-0002` | `DEC-0002` | `openspec/changes/add-git-workflow-governance` | `AGENTS.md`, `docs/git-workflow.md`, `docs/development.md`, `.github/pull_request_template.md` | `pnpm lint`, `pnpm typecheck` | Done |
+| `SRC-0003` | `REQ-0003` | `DEC-0003` | `openspec/changes/add-development-governance-guardrails` | `AGENTS.md`, `docs/development-lifecycle.md`, `docs/checklists/*`, `templates/*`, `scripts/guard-development-flow.ts`, `package.json` | `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:api`, `pnpm build` | Done |
 
 ## Verification Record
 
@@ -31,3 +32,12 @@
 
 - `pnpm lint`: passed.
 - `pnpm typecheck`: passed.
+
+2026-07-01 Development governance guardrails:
+
+- `pnpm guard`: passed.
+- `pnpm lint`: passed.
+- `pnpm typecheck`: passed.
+- `pnpm test`: passed.
+- `pnpm test:api`: passed.
+- `pnpm build`: passed.

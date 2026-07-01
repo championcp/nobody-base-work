@@ -1,0 +1,7 @@
+import { describe, expect, it } from "vitest";
+
+describe("<api> route", () => {
+  it("returns expected payload", () => {
+    expect(true).toBe(true);
+  });
+});

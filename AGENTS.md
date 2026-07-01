@@ -10,6 +10,9 @@
 4. 优先最小改动，保持向后兼容。
 5. 每次完成任务后必须更新 `requirements/traceability.md`。
 6. 每次完成任务后必须运行与改动范围匹配的测试。
+7. 业务开发必须遵循 `docs/development-lifecycle.md`。
+8. 新模块、需求、OpenSpec change、API 和测试优先使用 `templates/` 下的模板。
+9. 提交前必须运行 `pnpm guard`；常规开发完成后优先运行 `pnpm verify`。
 
 ## 架构边界
 
@@ -43,6 +46,7 @@
 8. 提交信息默认使用中文，格式为 `<type>: <摘要>`，例如 `docs: 固化 Git 工作流规则`。
 9. 每个 PR 必须说明关联的 requirements、OpenSpec change、主要改动、验证命令、风险和未完成事项。
 10. PR 合并到 `master` 前必须通过必要检查；未经确认不得由 AI 直接合并远端 `master`。
+11. AI 开发分支必须保持单一任务范围；发现范围外问题时，新建后续 OpenSpec change，不得顺手扩展。
 
 ## 代码规则
 
@@ -59,3 +63,10 @@
 2. API 变更必须补充 API 测试。
 3. 页面路由变更必须补充或更新 Playwright 测试。
 4. 测试失败不得忽略，除非在交付说明中明确阻塞原因和复现命令。
+
+## Guard 规则
+
+1. `pnpm guard` 是底座规范守门脚本，提交前必须通过。
+2. guard 覆盖目录完整性、OpenSpec change 结构、requirements 结构、模块骨架、API Zod 校验、页面层数据库访问禁用、模板完整性和 traceability 基础校验。
+3. guard 失败时必须优先修复规范问题，不得通过删除检查项绕过。
+4. 修改 guard 规则本身必须创建 OpenSpec change，并在 PR 中说明新增或放宽的检查项。
