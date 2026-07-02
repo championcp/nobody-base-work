@@ -62,6 +62,81 @@ PROJECT_BOOTSTRAP.md
 
 该文件记录新项目的初始化命令、remotes 和后续开发入口。
 
+## GitHub repo 建立流程
+
+业务项目 GitHub repo 有两种标准创建路径。
+
+### 创建项目时同步建 repo
+
+用户明确要求“创建 repo / 创建仓库 / 创建新的业务项目 repo / 自动建仓并推送”时，AI 可以使用：
+
+```bash
+pnpm project:create -- \
+  --target ../your-business-project \
+  --project-name your-business-project \
+  --display-name "Your Business Project" \
+  --create-remote \
+  --visibility private \
+  --push
+```
+
+如果业务项目仓库属于指定用户或组织，补充：
+
+```bash
+--repo-owner your-org
+```
+
+规则：
+
+1. 默认 `--visibility private`。
+2. 只有用户明确要求公开仓库时才使用 `--visibility public`。
+3. 只有远端创建模式或用户明确要求推送时才使用 `--push`。
+4. 不得把业务项目仓库地址配置到 `upstream-base`。
+
+### 本地项目已创建后补建 repo
+
+进入业务项目目录：
+
+```bash
+cd ../your-business-project
+```
+
+确认当前只有底座升级 remote：
+
+```bash
+git remote -v
+```
+
+如果只有 `upstream-base`，创建 GitHub repo 并配置业务项目 `origin`：
+
+```bash
+gh auth status
+gh repo create your-business-project --private --source . --remote origin
+git remote -v
+```
+
+如果仓库属于指定用户或组织：
+
+```bash
+gh repo create your-org/your-business-project --private --source . --remote origin
+```
+
+完成后应看到：
+
+```text
+origin         git@github.com:your-org/your-business-project.git
+upstream-base  git@github.com:your-org-or-user/nobody-base-work.git
+```
+
+然后提交并推送初始化分支：
+
+```bash
+git switch -c codex/init-project
+git add package.json README.md .env.example PROJECT_BOOTSTRAP.md requirements/traceability.md
+git commit -m "chore: 初始化业务项目脚手架"
+git push -u origin codex/init-project
+```
+
 ## 新项目初始化
 
 进入新业务项目：

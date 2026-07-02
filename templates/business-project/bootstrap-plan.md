@@ -23,6 +23,21 @@ pnpm guard
 - OpenSpec change:
 - Branch:
 
+## GitHub repo
+
+如果创建项目时尚未配置 `origin`，使用以下流程创建业务项目 GitHub repo：
+
+```bash
+gh auth status
+gh repo create <repo-owner>/<repo-name> --private --source . --remote origin
+git remote -v
+git add package.json README.md .env.example PROJECT_BOOTSTRAP.md requirements/traceability.md
+git commit -m "chore: 初始化业务项目脚手架"
+git push -u origin codex/init-project
+```
+
+检查 remote 时，`origin` 必须指向业务项目仓库，`upstream-base` 必须继续指向底座仓库。
+
 ## 检查项
 
 - [ ] `upstream-base` remote 已保留

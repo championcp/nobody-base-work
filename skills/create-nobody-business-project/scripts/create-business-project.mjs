@@ -102,6 +102,7 @@ function main() {
     baseBranch,
     origin: createRemote ? repoFullName : origin,
     createRemote,
+    push,
     visibility,
   });
 
@@ -132,6 +133,11 @@ function main() {
       console.log(`  git push -u origin ${baseBranch}`);
     }
   } else {
+    console.log("  # Option A: create a GitHub repo and wire origin");
+    console.log("  gh auth status");
+    console.log(`  gh repo create ${projectName} --private --source . --remote origin`);
+    console.log("  git remote -v");
+    console.log("  # Option B: wire an existing business project repo");
     console.log("  git remote add origin <business-project-git-url>");
   }
 }
@@ -303,6 +309,52 @@ function updateEnvExample(root, displayName) {
 }
 
 function writeBootstrapPlan(root, options) {
+  let githubRepoLines;
+  if (options.origin && options.push) {
+    githubRepoLines = [
+      "## GitHub Repo",
+      "",
+      "`origin` is configured and the initial push was requested during project creation. Verify remotes:",
+      "",
+      "```bash",
+      "git remote -v",
+      "```",
+      "",
+    ];
+  } else if (options.origin) {
+    githubRepoLines = [
+      "## GitHub Repo",
+      "",
+      "`origin` is configured. Verify remotes before pushing:",
+      "",
+      "```bash",
+      "git remote -v",
+      "git add package.json README.md .env.example PROJECT_BOOTSTRAP.md requirements/traceability.md",
+      'git commit -m "chore: 初始化业务项目脚手架"',
+      "git push -u origin codex/init-project",
+      "```",
+      "",
+    ];
+  } else {
+    githubRepoLines = [
+      "## GitHub Repo",
+      "",
+      "Create the business project repo only when you are ready to write to GitHub:",
+      "",
+      "```bash",
+      "gh auth status",
+      `gh repo create ${options.projectName} --private --source . --remote origin`,
+      "git remote -v",
+      "git add package.json README.md .env.example PROJECT_BOOTSTRAP.md requirements/traceability.md",
+      'git commit -m "chore: 初始化业务项目脚手架"',
+      "git push -u origin codex/init-project",
+      "```",
+      "",
+      "`origin` must point to the business project repo. `upstream-base` must continue to point to the base repo.",
+      "",
+    ];
+  }
+
   const lines = [
     "# Project Bootstrap",
     "",
@@ -333,6 +385,7 @@ function writeBootstrapPlan(root, options) {
     "",
     "Create or update requirements and OpenSpec before changing business code.",
     "",
+    ...githubRepoLines,
     "## Base Upgrade Remote",
     "",
     "`upstream-base` is reserved for future nobody-base-work upgrades. Do not remove it.",
