@@ -1,0 +1,21 @@
+# Tasks: add-business-project-bootstrap-skill
+
+- [x] 创建原始需求、结构化需求和决策记录。
+- [x] 创建 OpenSpec proposal/design/tasks/spec。
+- [x] 新增 `create-nobody-business-project` skill。
+- [x] 新增业务项目创建脚本。
+- [x] 新增业务项目创建规范文档。
+- [x] 新增业务项目初始化模板。
+- [x] 更新 `nobody-base-work` 项目 skill。
+- [x] 更新 AGENTS、开发文档和生命周期文档。
+- [x] 更新 package script 和 scripts 文档。
+- [x] 增强 `pnpm guard` 检查脚手架资产。
+- [x] 更新 traceability。
+- [x] 校验新增 skill 结构。
+- [x] 验证脚手架脚本 help 和临时项目创建。
+- [x] 验证远端 repo 创建模式 dry-run。
+- [x] 运行 `pnpm guard`。
+- [x] 运行 `pnpm lint`。
+- [x] 运行 `pnpm typecheck`。
+- [x] 运行 `pnpm test`。
+- [x] 运行 `pnpm build`。

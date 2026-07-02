@@ -28,6 +28,7 @@ const ignoredDirectories = new Set([
 const requiredRootPaths = [
   "AGENTS.md",
   "docs/architecture.md",
+  "docs/business-project-bootstrap.md",
   "docs/deployment.md",
   "docs/development.md",
   "docs/development-lifecycle.md",
@@ -39,6 +40,8 @@ const requiredRootPaths = [
   "requirements/traceability.md",
   ".github/pull_request_template.md",
   "skills/nobody-base-work/SKILL.md",
+  "skills/create-nobody-business-project/SKILL.md",
+  "skills/create-nobody-business-project/scripts/create-business-project.mjs",
 ];
 
 const requiredTemplatePaths = [
@@ -58,12 +61,20 @@ const requiredTemplatePaths = [
   "templates/database/change.md",
   "templates/database/migration-verification.md",
   "templates/database/rollback.md",
+  "templates/business-project/bootstrap-plan.md",
   "templates/tests/service.test.ts.template",
   "templates/tests/api.test.ts.template",
   "templates/tests/e2e.spec.ts.template",
 ];
 
-const requiredPackageScripts = ["guard", "verify", "verify:full", "db:generate", "db:migrate"];
+const requiredPackageScripts = [
+  "guard",
+  "verify",
+  "verify:full",
+  "project:create",
+  "db:generate",
+  "db:migrate",
+];
 
 const checks: GuardCheck[] = [
   {

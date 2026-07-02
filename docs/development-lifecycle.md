@@ -10,6 +10,8 @@
 
 AI 工具和人工开发都必须沿这个流程执行。不得从页面直接堆业务逻辑，也不得绕过 OpenSpec 和 traceability。
 
+如果是从底座创建全新的业务项目 repo，先执行 `docs/business-project-bootstrap.md` 中的项目创建流程，再进入本文档定义的业务开发流程。
+
 ## 1. 需求进入
 
 原始需求必须进入 `requirements/raw/`，文件名使用：
@@ -87,6 +89,24 @@ git switch -c codex/<change-id>
 ```
 
 不直接在 `master` 上开发。详细规则见 `docs/git-workflow.md`。
+
+## 5.1 业务项目 repo 创建
+
+从底座创建新的业务项目 repo 时，必须使用：
+
+```bash
+pnpm project:create -- --target ../your-business-project
+```
+
+要求：
+
+1. 保留 `upstream-base` remote。
+2. 业务项目 `origin` 单独配置。
+3. 不手工复制底座目录。
+4. 不自动推送或合并远端。
+5. 创建后继续补充项目初始化 requirements、decision 和 OpenSpec change。
+
+详细规则见 `docs/business-project-bootstrap.md`。
 
 ## 6. 模块实现
 

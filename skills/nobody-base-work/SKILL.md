@@ -9,6 +9,10 @@ description: Use when working inside the nobody-base-work repository on business
 
 Follow this skill to keep business development on the base project reviewable, traceable, and aligned with the repository guardrails. Prefer the repository's existing templates, service-layer boundaries, PostgreSQL migration workflow, and Git workflow.
 
+## Routing
+
+If the user asks to create, scaffold, or initialize a new business project repository from this base, use `skills/create-nobody-business-project/SKILL.md` first. After the business project exists, return to this skill for normal business development inside that new project.
+
 ## Start
 
 1. Read `AGENTS.md`.

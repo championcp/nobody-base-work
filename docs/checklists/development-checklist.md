@@ -5,6 +5,7 @@
 - [ ] 已阅读相关 `requirements/`。
 - [ ] 已阅读相关 `openspec/`。
 - [ ] 涉及数据库结构时已阅读 `docs/database-migrations.md`。
+- [ ] 涉及创建新业务项目时已阅读 `docs/business-project-bootstrap.md`。
 - [ ] AI 工具执行业务开发时已阅读 `skills/nobody-base-work/SKILL.md`。
 - [ ] 已确认是否需要新 OpenSpec change。
 - [ ] 已运行 `git status --short --branch`。
@@ -18,6 +19,7 @@
 - [ ] 外部输入使用 Zod 校验。
 - [ ] 未在 UI 或页面中直接访问数据库。
 - [ ] 未写死密钥、连接信息或外部平台凭据。
+- [ ] 创建新业务项目时已保留 `upstream-base` remote。
 - [ ] 数据库结构变更已生成并提交 migration。
 - [ ] 数据库结构变更已使用 PostgreSQL 执行 `pnpm db:migrate`。
 - [ ] 数据库结构变更已补充回滚策略。

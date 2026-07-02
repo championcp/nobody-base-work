@@ -6,6 +6,7 @@
 - [ ] 重大变更是否有 OpenSpec change。
 - [ ] tasks 是否与实际改动一致。
 - [ ] traceability 是否更新。
+- [ ] 创建新业务项目时是否遵循 `docs/business-project-bootstrap.md`。
 
 ## 架构
 

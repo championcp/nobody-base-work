@@ -38,6 +38,7 @@
 - [ ] 已阅读相关 `requirements/` 与 `openspec/`
 - [ ] 已更新 OpenSpec tasks
 - [ ] 已更新 `requirements/traceability.md`
+- [ ] 创建新业务项目时已遵循 `docs/business-project-bootstrap.md`
 - [ ] 未绕过 service 层写业务逻辑
 - [ ] 未在 UI 中直接写数据库查询
 - [ ] 数据库变更已遵循 `docs/database-migrations.md`
