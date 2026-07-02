@@ -42,6 +42,8 @@ const requiredRootPaths = [
   "skills/nobody-base-work/SKILL.md",
   "skills/create-nobody-business-project/SKILL.md",
   "skills/create-nobody-business-project/scripts/create-business-project.mjs",
+  "skills/update-nobody-business-project-base/SKILL.md",
+  "skills/update-nobody-business-project-base/scripts/sync-base.mjs",
 ];
 
 const requiredTemplatePaths = [
@@ -72,6 +74,7 @@ const requiredPackageScripts = [
   "verify",
   "verify:full",
   "project:create",
+  "project:sync-base",
   "db:generate",
   "db:migrate",
 ];

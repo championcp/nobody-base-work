@@ -8,9 +8,10 @@
 4. 确认是否涉及接口、数据库、配置或外部平台边界。
 5. 涉及数据库结构时阅读 `docs/database-migrations.md`。
 6. 从底座创建新业务项目时阅读 `docs/business-project-bootstrap.md` 和 `skills/create-nobody-business-project/SKILL.md`。
-7. AI 工具执行业务开发时阅读 `skills/nobody-base-work/SKILL.md`。
-8. 运行 `git status --short --branch`，确认当前分支和未提交变更。
-9. 如果不是只读排查，默认从最新 `master` 创建工作分支。
+7. 业务项目同步底座时阅读 `skills/update-nobody-business-project-base/SKILL.md`。
+8. AI 工具执行业务开发时阅读 `skills/nobody-base-work/SKILL.md`。
+9. 运行 `git status --short --branch`，确认当前分支和未提交变更。
+10. 如果不是只读排查，默认从最新 `master` 创建工作分支。
 
 ## 本地启动
 
