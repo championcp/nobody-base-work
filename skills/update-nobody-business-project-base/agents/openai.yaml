@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Nobody Business Base"
+  short_description: "同步业务项目到指定底座分支、tag 或版本。"
+  default_prompt: "Use $update-nobody-business-project-base to update this business project to upstream-base/master."

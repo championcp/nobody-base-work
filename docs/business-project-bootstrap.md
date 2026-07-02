@@ -196,7 +196,33 @@ docs/development-*.md
 
 ## 同步底座升级
 
-业务项目后续同步底座升级时，使用独立分支：
+业务项目后续同步底座升级时，优先使用 repo-local skill：
+
+```text
+更新底座到远端master分支的版本
+```
+
+AI 应使用：
+
+```text
+skills/update-nobody-business-project-base/SKILL.md
+```
+
+等价脚本命令：
+
+```bash
+pnpm project:sync-base -- --target-ref master
+```
+
+同步到 tag 或版本号：
+
+```bash
+pnpm project:sync-base -- --target-ref v1.2.0
+```
+
+脚本会检查工作区、fetch `upstream-base`、解析目标 ref、创建 `codex/sync-base-*` 分支并 merge。冲突时停止并保留冲突现场，不自动解决。
+
+手工流程如下，仅在 skill 或脚本不可用时使用：
 
 ```bash
 git switch master
@@ -225,6 +251,12 @@ skills/create-nobody-business-project/SKILL.md
 
 ```text
 skills/nobody-base-work/SKILL.md
+```
+
+业务项目同步底座升级时，使用：
+
+```text
+skills/update-nobody-business-project-base/SKILL.md
 ```
 
 ## 与其他方案的关系

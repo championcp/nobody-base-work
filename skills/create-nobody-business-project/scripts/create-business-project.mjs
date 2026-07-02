@@ -390,6 +390,20 @@ function writeBootstrapPlan(root, options) {
     "",
     "`upstream-base` is reserved for future nobody-base-work upgrades. Do not remove it.",
     "",
+    "## Base Upgrade Sync",
+    "",
+    "Use the base sync skill for future upgrades:",
+    "",
+    "```text",
+    "更新底座到远端master分支的版本",
+    "```",
+    "",
+    "Equivalent command:",
+    "",
+    "```bash",
+    "pnpm project:sync-base -- --target-ref master",
+    "```",
+    "",
   ];
 
   fs.writeFileSync(path.join(root, "PROJECT_BOOTSTRAP.md"), lines.join("\n"));

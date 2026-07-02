@@ -108,6 +108,30 @@ pnpm project:create -- --target ../your-business-project
 
 详细规则见 `docs/business-project-bootstrap.md`。
 
+## 5.2 业务项目同步底座
+
+业务项目后续同步底座升级时，优先使用：
+
+```bash
+pnpm project:sync-base -- --target-ref master
+```
+
+自然语言提示示例：
+
+```text
+更新底座到远端master分支的版本
+```
+
+要求：
+
+1. 保留 `upstream-base` remote。
+2. 从 `master` 创建 `codex/sync-base-*` 同步分支。
+3. 不直接在业务项目 `master` 上合并底座。
+4. 冲突时保留现场，不自动解决。
+5. 同步后运行 `pnpm db:migrate`、`pnpm guard` 和 `pnpm verify`。
+
+详细规则见 `docs/business-project-bootstrap.md` 和 `skills/update-nobody-business-project-base/SKILL.md`。
+
 ## 6. 模块实现
 
 业务能力优先放在已有模块中。如果必须新增模块，必须包含：

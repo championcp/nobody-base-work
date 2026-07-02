@@ -50,6 +50,26 @@ git push -u origin codex/init-project
 
 ## 后续同步底座
 
+优先使用同步底座 skill：
+
+```text
+更新底座到远端master分支的版本
+```
+
+等价命令：
+
+```bash
+pnpm project:sync-base -- --target-ref master
+```
+
+同步到 tag 或版本号：
+
+```bash
+pnpm project:sync-base -- --target-ref v1.2.0
+```
+
+手工 fallback：
+
 ```bash
 git fetch upstream-base
 git switch -c codex/sync-base-YYYYMMDD
