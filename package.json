@@ -12,6 +12,7 @@
     "guard": "tsx scripts/guard-development-flow.ts",
     "verify": "pnpm guard && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
     "verify:full": "pnpm guard && pnpm lint && pnpm typecheck && pnpm test && pnpm test:api && pnpm test:e2e && pnpm build",
+    "project:create": "node skills/create-nobody-business-project/scripts/create-business-project.mjs",
     "test": "vitest run",
     "test:api": "vitest run tests/api",
     "test:e2e": "playwright test",

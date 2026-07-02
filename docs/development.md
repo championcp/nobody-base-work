@@ -7,9 +7,10 @@
 3. 确认任务是否需要新增 OpenSpec change。
 4. 确认是否涉及接口、数据库、配置或外部平台边界。
 5. 涉及数据库结构时阅读 `docs/database-migrations.md`。
-6. AI 工具执行业务开发时阅读 `skills/nobody-base-work/SKILL.md`。
-7. 运行 `git status --short --branch`，确认当前分支和未提交变更。
-8. 如果不是只读排查，默认从最新 `master` 创建工作分支。
+6. 从底座创建新业务项目时阅读 `docs/business-project-bootstrap.md` 和 `skills/create-nobody-business-project/SKILL.md`。
+7. AI 工具执行业务开发时阅读 `skills/nobody-base-work/SKILL.md`。
+8. 运行 `git status --short --branch`，确认当前分支和未提交变更。
+9. 如果不是只读排查，默认从最新 `master` 创建工作分支。
 
 ## 本地启动
 
@@ -33,6 +34,19 @@ pnpm dev
 8. 新增模块、API、测试和 OpenSpec change 优先使用 `templates/`。
 9. 提交前必须运行 `pnpm guard`。
 10. 数据库结构变更必须遵循 `docs/database-migrations.md`，提交 Drizzle migration，正式环境不得使用 `pnpm db:push`。
+11. 创建新业务项目必须使用 `pnpm project:create` 或说明无法使用脚本的原因。
+
+## 创建新业务项目
+
+```bash
+pnpm project:create -- \
+  --target ../your-business-project \
+  --project-name your-business-project \
+  --display-name "Your Business Project" \
+  --origin git@github.com:your-org/your-business-project.git
+```
+
+详细规则见 `docs/business-project-bootstrap.md`。
 
 ## 测试
 

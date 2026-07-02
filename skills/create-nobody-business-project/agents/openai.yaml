@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create Nobody Business Project"
+  short_description: "从 nobody-base-work 创建新的业务项目仓库，并保留 upstream-base 升级路径。"
+  default_prompt: "从 nobody-base-work 底座创建一个新的业务项目 repo。"

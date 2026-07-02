@@ -4,6 +4,7 @@
 
 当前脚本：
 
+- `project:create`：从底座创建新的业务项目 repo，入口位于 `skills/create-nobody-business-project/scripts/create-business-project.mjs`。
 - `migrate.ts`
 - `seed.ts`
 - `reset-db.ts`

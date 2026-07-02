@@ -15,6 +15,7 @@
 9. 提交前必须运行 `pnpm guard`；常规开发完成后优先运行 `pnpm verify`。
 10. 涉及数据库结构变更时必须遵循 `docs/database-migrations.md`。
 11. AI 工具进行业务开发时应先阅读 `skills/nobody-base-work/SKILL.md`。
+12. 从底座创建新业务项目时必须遵循 `docs/business-project-bootstrap.md`，并优先使用 `skills/create-nobody-business-project/SKILL.md`。
 
 ## 架构边界
 
@@ -49,6 +50,14 @@
 9. 每个 PR 必须说明关联的 requirements、OpenSpec change、主要改动、验证命令、风险和未完成事项。
 10. PR 合并到 `master` 前必须通过必要检查；未经确认不得由 AI 直接合并远端 `master`。
 11. AI 开发分支必须保持单一任务范围；发现范围外问题时，新建后续 OpenSpec change，不得顺手扩展。
+
+## 业务项目创建规则
+
+1. 新业务项目默认通过 `pnpm project:create` 创建，不手工复制底座目录。
+2. 新业务项目必须保留 `upstream-base` remote，用于后续同步底座升级。
+3. `origin` remote 指向业务项目仓库，不得覆盖 `upstream-base`。
+4. 脚手架不得自动推送、自动提交或自动合并远端分支。
+5. 创建完成后的业务开发仍必须遵循 requirements、OpenSpec、Git workflow、PostgreSQL migration、guard 和 traceability。
 
 ## 代码规则
 
