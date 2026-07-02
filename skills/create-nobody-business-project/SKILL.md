@@ -27,6 +27,8 @@ Infer:
 6. `repo-owner`: current GitHub authenticated user unless the user gives an org/owner
 7. `push`: true only when the user asks to create the remote repo automatically, because the remote should receive the initialized project content
 
+Also infer remote creation mode when the user asks in Chinese or English how to create, wire, publish, or set up the GitHub repo for a just-created business project.
+
 ## Inputs
 
 Require or infer:
@@ -72,6 +74,46 @@ Use `--base-url` only when creating from a non-default base repository:
 pnpm project:create -- --target ../my-app --base-url git@github.com:example/nobody-base-work.git
 ```
 
+## GitHub Repo Creation SOP
+
+Use this SOP when the user explicitly asks to create the GitHub repo, create the remote repo, create the business project repo, publish the initialized project, or asks how to set up `origin` for a newly created business project.
+
+### Create repo during project creation
+
+Run from the `nobody-base-work` repository root:
+
+```bash
+pnpm project:create -- \
+  --target ../my-business-project \
+  --project-name my-business-project \
+  --display-name "My Business Project" \
+  --create-remote \
+  --visibility private \
+  --push
+```
+
+Add `--repo-owner <owner>` when the user specifies a GitHub user or organization. Use `private` unless the user explicitly asks for `public` or `internal`.
+
+### Create repo after the local project already exists
+
+Run from the business project root:
+
+```bash
+gh auth status
+gh repo create my-business-project --private --source . --remote origin
+git remote -v
+git add package.json README.md .env.example PROJECT_BOOTSTRAP.md requirements/traceability.md
+git commit -m "chore: 初始化业务项目脚手架"
+git push -u origin codex/init-project
+```
+
+If the user provides an owner or organization, use `gh repo create <owner>/<repo-name> --private --source . --remote origin`.
+
+After `git remote -v`, verify:
+
+1. `origin` points to the business project repo.
+2. `upstream-base` still points to the base repo.
+
 ## After Creation
 
 Tell the user to enter the new project and run:
@@ -97,3 +139,4 @@ git switch -c codex/init-project
 4. Keep `upstream-base`; it is required for future base upgrades.
 5. Do not remove `requirements/`, `openspec/`, `templates/`, `skills/`, or guard files from the new project.
 6. After creation, use `skills/nobody-base-work/SKILL.md` inside the new project for normal business development.
+7. Never replace `upstream-base` with the business project repo URL.

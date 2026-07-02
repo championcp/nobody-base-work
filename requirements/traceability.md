@@ -15,6 +15,7 @@
 | `SRC-0005` | `REQ-0005` | `DEC-0005` | `openspec/changes/switch-foundation-database-to-postgresql` | `src/framework/db/*`, `drizzle/`, `drizzle.config.ts`, `docker-compose.yml`, `.env.example`, `scripts/*`, `docs/*`, `templates/database/*`, `skills/nobody-base-work/*`, `.github/pull_request_template.md`, `package.json` | `pnpm db:generate`, `pnpm db:migrate`, `pnpm db:seed`, `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:api`, `pnpm test:e2e`, `pnpm build`, `quick_validate.py skills/nobody-base-work` | Done |
 | `SRC-0004` | `REQ-0004` | `DEC-0004` | `openspec/changes/add-customer-reference-module` | `src/modules/customer/*`, `src/framework/db/schema.ts`, `app/api/customers/route.ts`, `app/admin/customers/*`, `src/components/navigation/nav-data.ts`, `README.md` | `pnpm db:migrate`, `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:api`, `pnpm test:e2e`, `pnpm build` | Done |
 | `SRC-0006` | `REQ-0006` | `DEC-0006` | `openspec/changes/add-business-project-bootstrap-skill` | `skills/create-nobody-business-project/*`, `docs/business-project-bootstrap.md`, `templates/business-project/bootstrap-plan.md`, `scripts/guard-development-flow.ts`, `package.json`, `AGENTS.md`, `docs/development*.md` | `quick_validate.py skills/create-nobody-business-project`, `pnpm project:create -- --help`, temporary project creation, `pnpm guard`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build` | Done |
+| `SRC-0007` | `REQ-0007` | `DEC-0007` | `openspec/changes/improve-business-project-repo-creation` | `skills/create-nobody-business-project/*`, `docs/business-project-bootstrap.md`, `templates/business-project/bootstrap-plan.md` | `pnpm project:create -- --help`, `pnpm project:create -- --dry-run --create-remote --push`, `pnpm guard`, `pnpm verify` | Done |
 
 ## Verification Record
 
@@ -110,3 +111,10 @@
 - `pnpm test`: passed.
 - `pnpm test:api`: passed.
 - `pnpm build`: passed.
+
+2026-07-02 Business project repo creation SOP:
+
+- `pnpm project:create -- --help`: passed.
+- `pnpm project:create -- --dry-run --target ../gaokao-doc-check --project-name gaokao-doc-check --display-name "高考志愿检查" --create-remote --visibility private --push`: passed.
+- `pnpm guard`: passed.
+- `pnpm verify`: passed.
